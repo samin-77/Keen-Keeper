@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Phone, MessageCircle, Video, Clock, Archive, Trash2, Edit } from 'lucide-react';
 import friendsData from '../friends.json';
+import { addTimelineEntry } from '../utils/timelineUtils';
 
 const FriendDetails = () => {
   const { id } = useParams();
@@ -44,6 +45,10 @@ const FriendDetails = () => {
   };
 
   const handleInteraction = (type) => {
+    // Add timeline entry
+    addTimelineEntry(type, friend.name);
+    
+    // Show toast notification
     setToastMessage(`${type.charAt(0).toUpperCase() + type.slice(1)} with ${friend.name} added to timeline!`);
     setShowToast(true);
     
@@ -62,22 +67,25 @@ const FriendDetails = () => {
 
   return (
     <div className="px-6 py-8 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Left Column - Friend Info Card */}
-        <div className="lg:col-span-1">
-          <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            <div className="flex flex-col items-center text-center">
-              <img
-                src={friend.picture}
-                alt={friend.name}
-                className="w-24 h-24 rounded-full mb-4 object-cover"
-              />
-              <h2 className="text-xl font-bold text-gray-900 mb-2">{friend.name}</h2>
-              <span className={`px-3 py-1 rounded-full text-sm font-medium mb-4 ${getStatusColor(friend.status)}`}>
-                {getStatusText(friend.status)}
-              </span>
-              
-              <div className="flex flex-wrap gap-1 mb-4 justify-center">
+        <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+          <div className="flex flex-col items-center text-center mb-6">
+            <img
+              src={friend.picture}
+              alt={friend.name}
+              className="w-32 h-32 rounded-full mb-4 object-cover"
+            />
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">{friend.name}</h2>
+            <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(friend.status)}`}>
+              {getStatusText(friend.status)}
+            </span>
+          </div>
+          
+          <div className="space-y-4">
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-2">Tags</h3>
+              <div className="flex flex-wrap gap-2">
                 {friend.tags.map((tag, index) => (
                   <span
                     key={index}
@@ -87,82 +95,87 @@ const FriendDetails = () => {
                   </span>
                 ))}
               </div>
-              
-              <p className="text-gray-600 mb-4">{friend.bio}</p>
-              <p className="text-gray-500 text-sm mb-6">{friend.email}</p>
-              
-              {/* Action Buttons */}
-              <div className="flex flex-col space-y-2 w-full">
-                <button className="flex items-center justify-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                  <Clock size={16} />
-                  <span>Snooze 2 Weeks</span>
-                </button>
-                <button className="flex items-center justify-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                  <Archive size={16} />
-                  <span>Archive</span>
-                </button>
-                <button className="flex items-center justify-center space-x-2 px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors">
-                  <Trash2 size={16} />
-                  <span>Delete</span>
-                </button>
-              </div>
             </div>
+            
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-2">Bio</h3>
+              <p className="text-gray-600">{friend.bio}</p>
+            </div>
+            
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
+              <p className="text-gray-600">{friend.email}</p>
+            </div>
+          </div>
+          
+          {/* Action Buttons */}
+          <div className="mt-6 flex flex-col space-y-3">
+            <button className="flex items-center justify-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+              <Clock size={18} />
+              <span>Snooze 2 Weeks</span>
+            </button>
+            <button className="flex items-center justify-center space-x-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+              <Archive size={18} />
+              <span>Archive</span>
+            </button>
+            <button className="flex items-center justify-center space-x-2 px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors">
+              <Trash2 size={18} />
+              <span>Delete</span>
+            </button>
           </div>
         </div>
-
-        {/* Right Column */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h3 className="text-sm text-gray-600 mb-1">Days Since Contact</h3>
+        
+        {/* Right Column - 3 sections */}
+        <div className="space-y-6">
+          {/* 1. Stats Cards */}
+          <div className="grid grid-cols-3 gap-4">
+            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm text-center">
               <p className="text-2xl font-bold text-gray-900">{friend.days_since_contact}</p>
+              <p className="text-sm text-gray-600">Days Since Contact</p>
             </div>
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h3 className="text-sm text-gray-600 mb-1">Goal (in days)</h3>
+            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm text-center">
               <p className="text-2xl font-bold text-gray-900">{friend.goal}</p>
+              <p className="text-sm text-gray-600">Goal (days)</p>
             </div>
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h3 className="text-sm text-gray-600 mb-1">Next Due Date</h3>
-              <p className="text-lg font-bold text-gray-900">{friend.next_due_date}</p>
+            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm text-center">
+              <p className="text-2xl font-bold text-gray-900">{friend.next_due_date}</p>
+              <p className="text-sm text-gray-600">Next Due Date</p>
             </div>
           </div>
-
-          {/* Relationship Goal Card */}
+          
+          {/* 2. Relationship Goal Card */}
           <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold text-gray-900">Relationship Goal</h3>
-              <button className="flex items-center space-x-1 px-3 py-1 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors">
+              <button className="flex items-center space-x-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors">
                 <Edit size={16} />
                 <span>Edit</span>
               </button>
             </div>
-            <p className="text-gray-600">
-              Contact {friend.name} every <span className="font-semibold">{friend.goal} days</span>
-            </p>
+            <p className="text-gray-600">Contact every {friend.goal} days</p>
           </div>
-
-          {/* Quick Check-In Card */}
+          
+          {/* 3. Quick Check-In Card */}
           <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Check-In</h3>
             <div className="grid grid-cols-3 gap-4">
               <button
                 onClick={() => handleInteraction('call')}
-                className="flex flex-col items-center space-y-2 p-4 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors"
+                className="flex flex-col items-center space-y-2 p-4 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors"
               >
                 <Phone size={24} />
                 <span className="text-sm font-medium">Call</span>
               </button>
               <button
                 onClick={() => handleInteraction('text')}
-                className="flex flex-col items-center space-y-2 p-4 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 transition-colors"
+                className="flex flex-col items-center space-y-2 p-4 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
               >
                 <MessageCircle size={24} />
                 <span className="text-sm font-medium">Text</span>
               </button>
               <button
                 onClick={() => handleInteraction('video')}
-                className="flex flex-col items-center space-y-2 p-4 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100 transition-colors"
+                className="flex flex-col items-center space-y-2 p-4 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors"
               >
                 <Video size={24} />
                 <span className="text-sm font-medium">Video</span>
@@ -171,8 +184,7 @@ const FriendDetails = () => {
           </div>
         </div>
       </div>
-
-      {/* Toast Notification */}
+      
       {showToast && (
         <div className="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50">
           {toastMessage}
@@ -183,4 +195,3 @@ const FriendDetails = () => {
 };
 
 export default FriendDetails;
-// Friend details page

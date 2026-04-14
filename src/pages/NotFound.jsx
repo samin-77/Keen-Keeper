@@ -37,4 +37,3 @@ const NotFound = () => {
 };
 
 export default NotFound;
-// 404 page and README

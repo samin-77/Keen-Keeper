@@ -4,18 +4,16 @@ import { Plus, Users, AlertCircle, CheckCircle, Phone } from 'lucide-react';
 import friendsData from '../friends.json';
 
 const Home = () => {
-  const [friends, setFriends] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading delay
     const timer = setTimeout(() => {
-      setFriends(friendsData);
       setLoading(false);
-    }, 1500);
-
+    }, 500);
     return () => clearTimeout(timer);
   }, []);
+
+  const friends = friendsData;
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -66,7 +64,7 @@ const Home = () => {
         <p className="text-lg text-gray-600 mb-8">
           Never lose touch with the people who matter most
         </p>
-        <button className="bg-purple-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2 mx-auto hover:bg-purple-700 transition-colors">
+        <button className="bg-green-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2 mx-auto hover:bg-green-700 transition-colors">
           <Plus size={20} />
           <span>Add a Friend</span>
         </button>
@@ -76,7 +74,7 @@ const Home = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
         <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <Users className="text-purple-600" size={24} />
+            <Users className="text-green-600" size={24} />
             <span className="text-2xl font-bold text-gray-900">{totalFriends}</span>
           </div>
           <p className="text-gray-600">Total Friends</p>
@@ -92,7 +90,7 @@ const Home = () => {
 
         <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <AlertCircle className="text-yellow-600" size={24} />
+            <AlertCircle className="text-orange-500" size={24} />
             <span className="text-2xl font-bold text-gray-900">{needAttentionCount}</span>
           </div>
           <p className="text-gray-600">Need Attention</p>
@@ -100,7 +98,7 @@ const Home = () => {
 
         <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <Phone className="text-blue-600" size={24} />
+            <Phone className="text-purple-600" size={24} />
             <span className="text-2xl font-bold text-gray-900">{interactionsThisMonth}</span>
           </div>
           <p className="text-gray-600">Interactions This Month</p>
@@ -150,4 +148,3 @@ const Home = () => {
 };
 
 export default Home;
-// Home page component

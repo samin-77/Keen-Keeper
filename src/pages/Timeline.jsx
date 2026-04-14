@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageCircle, Video, Filter } from 'lucide-react';
+import { Phone, MessageCircle, Video, Filter, Users } from 'lucide-react';
+import { getTimelineEntries } from '../utils/timelineUtils';
 
 const Timeline = () => {
   const [timelineEntries, setTimelineEntries] = useState([]);
@@ -7,66 +8,25 @@ const Timeline = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Mock timeline data
-    const mockData = [
-      {
-        id: 1,
-        date: '2025-01-15',
-        type: 'call',
-        title: 'Call with Alex Johnson',
-        friendId: 1
-      },
-      {
-        id: 2,
-        date: '2025-01-14',
-        type: 'text',
-        title: 'Text with Sarah Williams',
-        friendId: 2
-      },
-      {
-        id: 3,
-        date: '2025-01-13',
-        type: 'video',
-        title: 'Video with Mike Chen',
-        friendId: 3
-      },
-      {
-        id: 4,
-        date: '2025-01-12',
-        type: 'call',
-        title: 'Call with Emma Davis',
-        friendId: 4
-      },
-      {
-        id: 5,
-        date: '2025-01-11',
-        type: 'text',
-        title: 'Text with James Wilson',
-        friendId: 5
-      },
-      {
-        id: 6,
-        date: '2025-01-10',
-        type: 'video',
-        title: 'Video with Olivia Martinez',
-        friendId: 6
-      }
-    ];
-
+    // Get timeline entries from utilities
+    const entries = getTimelineEntries();
+    
     setTimeout(() => {
-      setTimelineEntries(mockData);
+      setTimelineEntries(entries);
       setLoading(false);
-    }, 1000);
+    }, 500);
   }, []);
 
   const getIcon = (type) => {
     switch (type) {
       case 'call':
-        return <Phone size={20} className="text-blue-600" />;
+        return <Phone size={20} className="text-gray-600" />;
       case 'text':
-        return <MessageCircle size={20} className="text-green-600" />;
+        return <MessageCircle size={20} className="text-gray-600" />;
       case 'video':
-        return <Video size={20} className="text-purple-600" />;
+        return <Video size={20} className="text-gray-600" />;
+      case 'meetup':
+        return <Users size={20} className="text-yellow-500" />;
       default:
         return null;
     }
@@ -75,11 +35,13 @@ const Timeline = () => {
   const getIconBg = (type) => {
     switch (type) {
       case 'call':
-        return 'bg-blue-100';
+        return 'bg-gray-100';
       case 'text':
-        return 'bg-green-100';
+        return 'bg-gray-100';
       case 'video':
-        return 'bg-purple-100';
+        return 'bg-gray-100';
+      case 'meetup':
+        return 'bg-yellow-100';
       default:
         return 'bg-gray-100';
     }
@@ -109,32 +71,31 @@ const Timeline = () => {
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
           >
             <option value="all">All</option>
             <option value="call">Call</option>
             <option value="text">Text</option>
             <option value="video">Video</option>
+            <option value="meetup">Meetup</option>
           </select>
         </div>
       </div>
 
       {/* Timeline Entries */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {filteredEntries.map((entry) => (
-          <div key={entry.id} className="flex items-start space-x-4">
+          <div key={entry.id} className="flex items-center space-x-4 bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
             {/* Icon */}
-            <div className={`p-3 rounded-full ${getIconBg(entry.type)} flex-shrink-0`}>
+            <div className={`p-2 rounded-full ${getIconBg(entry.type)} flex-shrink-0`}>
               {getIcon(entry.type)}
             </div>
             
             {/* Content */}
             <div className="flex-grow">
-              <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-lg font-semibold text-gray-900">{entry.title}</h3>
-                  <span className="text-sm text-gray-500">{entry.date}</span>
-                </div>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">{entry.title}</h3>
+                <p className="text-sm text-gray-500">{entry.date}</p>
               </div>
             </div>
           </div>
@@ -142,7 +103,7 @@ const Timeline = () => {
         
         {filteredEntries.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500">No timeline entries found for the selected filter.</p>
+            <p className="text-gray-500">No timeline entries yet. Start interacting with friends to see them here!</p>
           </div>
         )}
       </div>
@@ -151,4 +112,3 @@ const Timeline = () => {
 };
 
 export default Timeline;
-// Timeline and Stats pages
