@@ -59,3 +59,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+// Navbar component
