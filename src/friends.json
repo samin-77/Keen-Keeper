@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Alex Johnson",
+    "picture": "https://picsum.photos/seed/alex123/200/200.jpg",
+    "email": "alex.johnson@email.com",
+    "days_since_contact": 12,
+    "status": "almost due",
+    "tags": ["college", "close friend"],
+    "bio": "Met in university. Love hiking together.",
+    "goal": 14,
+    "next_due_date": "2025-07-20"
+  },
+  {
+    "id": 2,
+    "name": "Sarah Williams",
+    "picture": "https://picsum.photos/seed/sarah456/200/200.jpg",
+    "email": "sarah.williams@email.com",
+    "days_since_contact": 25,
+    "status": "overdue",
+    "tags": ["work", "mentor"],
+    "bio": "My former manager who helped me grow in my career.",
+    "goal": 21,
+    "next_due_date": "2025-06-15"
+  },
+  {
+    "id": 3,
+    "name": "Mike Chen",
+    "picture": "https://picsum.photos/seed/mike789/200/200.jpg",
+    "email": "mike.chen@email.com",
+    "days_since_contact": 5,
+    "status": "on-track",
+    "tags": ["gym", "childhood friend"],
+    "bio": "Known each other since elementary school. Workout buddy.",
+    "goal": 14,
+    "next_due_date": "2025-07-28"
+  },
+  {
+    "id": 4,
+    "name": "Emma Davis",
+    "picture": "https://picsum.photos/seed/emma012/200/200.jpg",
+    "email": "emma.davis@email.com",
+    "days_since_contact": 18,
+    "status": "overdue",
+    "tags": ["book club", "neighbor"],
+    "bio": "Lives in my apartment building. We love discussing books.",
+    "goal": 14,
+    "next_due_date": "2025-07-05"
+  },
+  {
+    "id": 5,
+    "name": "James Wilson",
+    "picture": "https://picsum.photos/seed/james345/200/200.jpg",
+    "email": "james.wilson@email.com",
+    "days_since_contact": 8,
+    "status": "on-track",
+    "tags": ["sports", "college"],
+    "bio": "College roommate. Big basketball fan.",
+    "goal": 21,
+    "next_due_date": "2025-07-25"
+  },
+  {
+    "id": 6,
+    "name": "Olivia Martinez",
+    "picture": "https://picsum.photos/seed/olivia678/200/200.jpg",
+    "email": "olivia.martinez@email.com",
+    "days_since_contact": 22,
+    "status": "overdue",
+    "tags": ["travel", "work"],
+    "bio": "Travel enthusiast from my previous job.",
+    "goal": 14,
+    "next_due_date": "2025-07-01"
+  },
+  {
+    "id": 7,
+    "name": "David Brown",
+    "picture": "https://picsum.photos/seed/david901/200/200.jpg",
+    "email": "david.brown@email.com",
+    "days_since_contact": 3,
+    "status": "on-track",
+    "tags": ["family", "cousin"],
+    "bio": "My cousin who lives in the same city.",
+    "goal": 7,
+    "next_due_date": "2025-07-30"
+  },
+  {
+    "id": 8,
+    "name": "Sophia Taylor",
+    "picture": "https://picsum.photos/seed/sophia234/200/200.jpg",
+    "email": "sophia.taylor@email.com",
+    "days_since_contact": 15,
+    "status": "almost due",
+    "tags": ["yoga", "friend"],
+    "bio": "Yoga instructor and close friend.",
+    "goal": 14,
+    "next_due_date": "2025-07-18"
+  }
+]
