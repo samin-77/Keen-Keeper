@@ -151,3 +151,4 @@ const Timeline = () => {
 };
 
 export default Timeline;
+// Timeline and Stats pages
