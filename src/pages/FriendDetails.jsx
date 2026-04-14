@@ -183,3 +183,4 @@ const FriendDetails = () => {
 };
 
 export default FriendDetails;
+// Friend details page
